@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hollins | Near is dear</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts：纤细衬线 + 优雅花体脚本（仅 Logo 与 Hero slogan 使用花体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN：与 pages/ 内页面一致，线性风格、stroke-width 统一 -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* 视觉美化阶段：保留结构，仅调整样式（遵循 DESIGN.md 后续规范） */
+    :root {
+      --color-mint-light: #c5f9e4;
+      --color-mint-mid: #8bd8d0;
+      --color-mint-main: #6da7a1;
+      --color-bg-warm: #fffdf9;
+      --color-bg-white: #ffffff;
+      --color-text-soft: #4a4a4a;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-bg-warm);
+      color: var(--color-text-soft);
+      /* 正文使用纤细衬线，层级通过字号与透明度区分 */
+      font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+    }
+
+    /* 花体脚本：仅用于 Logo 与 Hero slogan */
+    .font-script {
+      font-family: "Great Vibes", "Cormorant Garamond", serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* 页面居中容器：固定最大宽度，宽松留白 */
+    .site-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    /* 导航文字：纤细衬线、字距松弛 */
+    .nav-link {
+      font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--color-text-soft);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    /* 缓慢柔和变色 */
+    .nav-link:hover {
+      color: var(--color-mint-main);
+    }
+
+    /* 占位框：薄荷浅色，柔和漫射柔光感（不做重滤镜） */
+    .placeholder-box {
+      background-color: var(--color-mint-light);
+      border: 1px solid rgba(139, 216, 208, 0.7);
+      color: var(--color-text-soft);
+      box-shadow: inset 0 0 36px rgba(197, 249, 228, 0.6);
+    }
+
+    /* 卡片：柔和大圆角 + 弥散浅软阴影 */
+    .card-base {
+      background-color: var(--color-bg-white);
+      border: 1px solid rgba(139, 216, 208, 0.55);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px rgba(109, 167, 161, 0.10);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    /* 仅极其轻微上浮 + 阴影略增强，安静优雅 */
+    .card-base:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(109, 167, 161, 0.14);
+    }
+
+    /* 基础按钮占位样式（美化阶段：柔和过渡） */
+    .btn-placeholder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-mint-main);
+      color: var(--color-mint-main);
+      background-color: #ffffff;
+      border-radius: 9999px;
+      padding: 0.55rem 1.4rem;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+    }
+    .btn-placeholder:hover {
+      color: #ffffff;
+      background-color: var(--color-mint-main);
+      transform: translateY(-2px);
+    }
+
+    /* 克制装饰：极淡细碎点缀（不抢主体） */
+    .hero-accent-dots {
+      background-image: radial-gradient(rgba(109, 167, 161, 0.18) 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+    }
+    .hero-accent-line {
+      border-top: 1px solid rgba(139, 216, 208, 0.5);
+      border-left: 1px solid rgba(139, 216, 208, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================== Header 顶部导航栏 ===================== -->
+  <header class="bg-white border-b border-[#8bd8d0]">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 py-6 md:py-10">
+        <!-- 左侧：Logo 容器占位（花体仅此处） -->
+        <div class="flex items-center">
+          <div class="placeholder-box flex items-center justify-center px-6 py-3 rounded-md">
+            <span class="font-script text-3xl md:text-4xl" style="color: var(--color-mint-main);">Hollins</span>
+          </div>
+        </div>
+
+        <!-- 右侧导航菜单（Home / Borrow & Share / Neighbor Help / My Neighbor Card） -->
+        <nav class="flex flex-wrap items-center gap-x-8 gap-y-3 md:gap-x-12" aria-label="主导航">
+          <a href="#hero" class="nav-link text-xs md:text-sm uppercase">Home</a>
+          <a href="#borrow-share" class="nav-link text-xs md:text-sm uppercase">Borrow &amp; Share</a>
+          <a href="#neighbor-help" class="nav-link text-xs md:text-sm uppercase">Neighbor Help</a>
+          <a href="pages/我的邻居卡.html" class="nav-link text-xs md:text-sm uppercase">My Neighbor Card</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== Hero 首屏横幅区块 ===================== -->
+  <section id="hero" class="bg-white">
+    <div class="site-container py-12 md:py-20">
+      <!-- 区块标题占位（slogan 使用花体，仅此处） -->
+      <div class="mb-10 md:mb-14 text-center md:text-left">
+        <p class="text-xs md:text-sm uppercase" style="color: var(--color-mint-main); letter-spacing: 0.2em;">Hollins</p>
+        <h1 class="font-script mt-4 text-4xl md:text-6xl leading-tight" style="color: var(--color-text-soft);">
+          Near is dear
+        </h1>
+      </div>
+
+      <!-- 大图容器占位框（插入裁剪后的参考图） -->
+      <div class="relative">
+        <div class="hero-accent-dots absolute -top-4 -left-4 w-20 h-20 opacity-50 pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-accent-line absolute -bottom-3 -right-3 w-14 h-14 opacity-70 pointer-events-none" aria-hidden="true"></div>
+        <div class="placeholder-box w-full h-60 sm:h-80 md:h-[28rem] rounded-[1.5rem] overflow-hidden flex items-center justify-center">
+          <img src="ref/60024daa38baab7463f59f0bbe710e9f.png" alt="Hollins Hero" class="w-full h-full object-cover" style="filter: brightness(1.02) saturate(0.92);">
+        </div>
+      </div>
+
+      <!-- 图片下方预留一行标语文本位置 -->
+      <div class="mt-8 md:mt-10 max-w-2xl">
+        <p class="text-base md:text-xl leading-relaxed" style="color: var(--color-text-soft);">
+          家门口的交易场，一公里的互助圈
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 闲置借用展示网格 ===================== -->
+  <section id="borrow-share" class="bg-white">
+    <div class="site-container py-12 md:py-20">
+      <!-- 区块标题与说明占位 -->
+      <div class="mb-10 md:mb-14">
+        <h2 class="text-2xl md:text-3xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.06em;">闲置借用</h2>
+        <p class="mt-4 text-sm md:text-base leading-relaxed opacity-75" style="color: var(--color-text-soft); max-width: 42rem;">
+          以邻里为单位的借用与分享，先完成结构占位。
+        </p>
+      </div>
+
+      <!-- 桌面端 4 列，平板 2 列，移动端 1 列 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+        <!-- 卡片 1 -->
+        <article class="card-base p-5 md:p-6 flex flex-col">
+          <div class="placeholder-box w-full h-44 md:h-48 rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="ref2/42818e5c1d81ce9b1dd9e534334836d9.jpg" alt="物品图片 1" class="w-full h-full object-cover" style="filter: brightness(1.02) saturate(0.92);">
+          </div>
+          <h3 class="mt-5 text-lg md:text-xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.04em;">hello studios撞色手机壳</h3>
+          <p class="mt-2 text-sm leading-relaxed opacity-70" style="color: var(--color-text-soft);">免押金，请爱护手机壳</p>
+        </article>
+
+        <!-- 卡片 2 -->
+        <article class="card-base p-5 md:p-6 flex flex-col">
+          <div class="placeholder-box w-full h-44 md:h-48 rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="ref2/807c120fa216b8472714ae69f3daf6db.jpg" alt="物品图片 2" class="w-full h-full object-cover" style="filter: brightness(1.02) saturate(0.92);">
+          </div>
+          <h3 class="mt-5 text-lg md:text-xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.04em;">三丽鸥玉桂狗大耳狗公仔</h3>
+          <p class="mt-2 text-sm leading-relaxed opacity-70" style="color: var(--color-text-soft);">押金￥150，请爱护玩偶</p>
+        </article>
+
+        <!-- 卡片 3 -->
+        <article class="card-base p-5 md:p-6 flex flex-col">
+          <div class="placeholder-box w-full h-44 md:h-48 rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="ref2/4c909eed03f135162d02993baa4b5996.jpg" alt="物品图片 3" class="w-full h-full object-cover" style="filter: brightness(1.02) saturate(0.92);">
+          </div>
+          <h3 class="mt-5 text-lg md:text-xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.04em;">黑色大号双肩包</h3>
+          <p class="mt-2 text-sm leading-relaxed opacity-70" style="color: var(--color-text-soft);">押金￥80，请注意清洗</p>
+        </article>
+
+        <!-- 卡片 4 -->
+        <article class="card-base p-5 md:p-6 flex flex-col">
+          <div class="placeholder-box w-full h-44 md:h-48 rounded-xl overflow-hidden flex items-center justify-center">
+            <img src="ref2/37827f522ba025a7a160bdd804b97e30.jpg" alt="物品图片 4" class="w-full h-full object-cover" style="filter: brightness(1.02) saturate(0.92);">
+          </div>
+          <h3 class="mt-5 text-lg md:text-xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.04em;">木质椅子一把</h3>
+          <p class="mt-2 text-sm leading-relaxed opacity-70" style="color: var(--color-text-soft);">押金￥40，请轻拿轻放</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== 邻里互助横幅区块 ===================== -->
+  <section id="neighbor-help" class="bg-white">
+    <div class="site-container py-12 md:py-20">
+      <div class="rounded-[1.5rem] p-8 md:p-12" style="background-color: #ffffff; border: 1px solid rgba(139, 216, 208, 0.6); box-shadow: 0 10px 30px rgba(109, 167, 161, 0.10);">
+        <h2 class="text-2xl md:text-3xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.08em;">邻里互助</h2>
+        <p class="mt-5 text-sm md:text-base leading-relaxed opacity-70" style="color: var(--color-text-soft); max-width: 42rem;">
+          咫尺邻里，守望相助。在这里发布、查看身边的求助与帮扶需求
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="pages/互助广场.html" class="btn-placeholder text-sm md:text-base">
+            <i data-lucide="hand-heart" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            进入互助广场
+          </a>
+          <!-- 数据看板为 Streamlit 页面：先运行 streamlit run app.py，再从这里进入 -->
+          <a href="http://localhost:8501/社区互助数据看板" class="btn-placeholder text-sm md:text-base">
+            <i data-lucide="chart-column" class="w-4 h-4" stroke-width="1.75" aria-hidden="true"></i>
+            查看互助数据看板
+          </a>
+        </div>
+        <p class="mt-4 text-xs opacity-60" style="color: var(--color-text-soft);">
+          看板需先在项目目录运行 <code>streamlit run app.py</code>；若修改过端口，请同步调整链接地址。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Footer 页脚 ===================== -->
+  <footer id="my-neighbor-card" class="bg-white border-t border-[#8bd8d0]">
+    <div class="site-container py-12 md:py-16">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div>
+          <p class="text-sm md:text-base" style="color: var(--color-text-soft);">© 2026 Hollins. All rights reserved.</p>
+          <p class="mt-2 text-sm opacity-70" style="color: var(--color-text-soft);">版权文本占位</p>
+        </div>
+        <div class="text-sm md:text-base" style="color: var(--color-text-soft);">
+          <p class="opacity-80 tracking-wide">Slogan：Near is dear</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 初始化 Lucide 线性图标 -->
+  <script>
+    if (window.lucide && typeof lucide.createIcons === "function") {
+      lucide.createIcons();
+    }
+  </script>
+
+</body>
+</html>

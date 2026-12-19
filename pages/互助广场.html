@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>互助广场 | Hollins</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts：纤细衬线 + 优雅花体脚本（仅 Logo 使用花体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* 页面样式：与首页保持一致的薄荷花园风 */
+    :root {
+      --color-mint-light: #c5f9e4;
+      --color-mint-mid: #8bd8d0;
+      --color-mint-main: #6da7a1;
+      --color-bg-warm: #fffdf9;
+      --color-bg-white: #ffffff;
+      --color-text-soft: #4a4a4a;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-bg-warm);
+      color: var(--color-text-soft);
+      font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      line-height: 1.85;
+      letter-spacing: 0.01em;
+    }
+    .font-script {
+      font-family: "Great Vibes", "Cormorant Garamond", serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .site-container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    .nav-link {
+      font-family: "Cormorant Garamond", "Georgia", "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--color-text-soft);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover { color: var(--color-mint-main); }
+    .card-base {
+      background-color: var(--color-bg-white);
+      border: 1px solid rgba(139, 216, 208, 0.55);
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px rgba(109, 167, 161, 0.10);
+    }
+    .btn-placeholder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-mint-main);
+      color: var(--color-mint-main);
+      background-color: #ffffff;
+      border-radius: 9999px;
+      padding: 0.55rem 1.4rem;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+    }
+    .btn-placeholder:hover {
+      color: #ffffff;
+      background-color: var(--color-mint-main);
+      transform: translateY(-2px);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--color-mint-main);
+      border: 1px solid rgba(139, 216, 208, 0.7);
+      border-radius: 9999px;
+      padding: 0.15rem 0.75rem;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================== Header 顶部导航栏 ===================== -->
+  <header class="bg-white border-b border-[#8bd8d0]">
+    <div class="site-container">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 py-6 md:py-10">
+        <div class="flex items-center">
+          <a href="../index.html" class="flex items-center justify-center px-6 py-3 rounded-md" style="background-color: var(--color-mint-light); border: 1px solid var(--color-mint-mid); text-decoration: none;">
+            <span class="font-script text-3xl md:text-4xl" style="color: var(--color-mint-main);">Hollins</span>
+          </a>
+        </div>
+        <nav class="flex flex-wrap items-center gap-x-8 gap-y-3 md:gap-x-12" aria-label="主导航">
+          <a href="../index.html" class="nav-link text-xs md:text-sm uppercase">Home</a>
+          <a href="../index.html#borrow-share" class="nav-link text-xs md:text-sm uppercase">Borrow &amp; Share</a>
+          <a href="互助广场.html" class="nav-link text-xs md:text-sm uppercase" style="color: var(--color-mint-main);">Neighbor Help</a>
+          <a href="我的邻居卡.html" class="nav-link text-xs md:text-sm uppercase">My Neighbor Card</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== 互助广场主内容 ===================== -->
+  <main class="bg-transparent">
+    <div class="site-container py-12 md:py-20">
+      <!-- 页面标题区 -->
+      <div class="mb-10 md:mb-14">
+        <p class="text-xs md:text-sm uppercase" style="color: var(--color-mint-main); letter-spacing: 0.2em;">Neighbor Help</p>
+        <h1 class="mt-4 text-3xl md:text-5xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.06em;">邻里互助广场</h1>
+        <p class="mt-5 text-sm md:text-base leading-relaxed opacity-75" style="color: var(--color-text-soft); max-width: 42rem;">
+          咫尺邻里，守望相助。在这里发布、查看身边的求助与帮扶需求。
+        </p>
+      </div>
+
+      <!-- 内容区：左侧需求列表 + 右侧提示 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-10">
+        <!-- 左侧：互助动态列表 -->
+        <div class="lg:col-span-2 flex flex-col gap-6">
+          <h2 class="text-xl md:text-2xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.04em;">最新互助动态</h2>
+          <div id="help-list" class="flex flex-col gap-6">
+
+          <article class="card-base p-6 md:p-7">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              <span class="tag">借用</span>
+              <span class="text-sm opacity-60" style="color: var(--color-text-soft);">刚刚</span>
+            </div>
+            <h3 class="mt-4 text-lg md:text-xl font-normal" style="color: var(--color-text-soft);">想借一个小推车，明天下午用</h3>
+            <p class="mt-2 text-sm leading-relaxed opacity-75" style="color: var(--color-text-soft);">搬点东西，预计使用 2 小时，住在 3 栋附近。</p>
+          </article>
+
+          <article class="card-base p-6 md:p-7">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              <span class="tag">帮扶</span>
+              <span class="text-sm opacity-60" style="color: var(--color-text-soft);">1 小时前</span>
+            </div>
+            <h3 class="mt-4 text-lg md:text-xl font-normal" style="color: var(--color-text-soft);">家里老人需要陪同取药</h3>
+            <p class="mt-2 text-sm leading-relaxed opacity-75" style="color: var(--color-text-soft);">本周五上午，社区医院往返，求邻里帮忙。</p>
+          </article>
+
+          <article class="card-base p-6 md:p-7">
+            <div class="flex items-center justify-between gap-4 flex-wrap">
+              <span class="tag">求助</span>
+              <span class="text-sm opacity-60" style="color: var(--color-text-soft);">今天</span>
+            </div>
+            <h3 class="mt-4 text-lg md:text-xl font-normal" style="color: var(--color-text-soft);">谁家有多余的纸箱？搬家需要</h3>
+            <p class="mt-2 text-sm leading-relaxed opacity-75" style="color: var(--color-text-soft);">中小号都可以，周末自取，感谢邻里。</p>
+          </article>
+          </div>
+        </div>
+
+        <!-- 右侧：发布引导与提示 -->
+        <div class="flex flex-col gap-6">
+          <div class="card-base p-6 md:p-7">
+            <h2 class="text-xl md:text-2xl font-normal" style="color: var(--color-text-soft); letter-spacing: 0.04em;">发布需求</h2>
+            <p class="mt-4 text-sm leading-relaxed opacity-75" style="color: var(--color-text-soft);">
+              把你的求助或可提供的帮助写下来，让附近的邻居看见。
+            </p>
+
+            <!-- 发布互助表单（示例：本地保存） -->
+            <form id="help-form" class="mt-6 flex flex-col gap-4">
+              <div>
+                <label for="help-type" class="block text-sm mb-2 opacity-80" style="color: var(--color-text-soft);">需求类型</label>
+                <select id="help-type" class="w-full rounded-lg px-3 py-2 text-sm bg-white" style="border: 1px solid rgba(139,216,208,0.8); color: var(--color-text-soft); outline: none;">
+                  <option value="求助">求助</option>
+                  <option value="帮扶">帮扶</option>
+                  <option value="借用">借用</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div>
+                <label for="help-title" class="block text-sm mb-2 opacity-80" style="color: var(--color-text-soft);">需求标题</label>
+                <input id="help-title" type="text" maxlength="40" placeholder="例如：想借一个小推车" class="w-full rounded-lg px-3 py-2 text-sm bg-white" style="border: 1px solid rgba(139,216,208,0.8); color: var(--color-text-soft); outline: none;">
+              </div>
+              <div>
+                <label for="help-content" class="block text-sm mb-2 opacity-80" style="color: var(--color-text-soft);">需求内容</label>
+                <textarea id="help-content" rows="3" maxlength="120" placeholder="简单说明时间、地点或需要的帮助" class="w-full rounded-lg px-3 py-2 text-sm bg-white" style="border: 1px solid rgba(139,216,208,0.8); color: var(--color-text-soft); outline: none; resize: vertical;"></textarea>
+              </div>
+              <div>
+                <button type="submit" class="btn-placeholder text-sm md:text-base">发布互助（示例）</button>
+              </div>
+              <p id="help-form-msg" class="text-xs opacity-70" style="color: var(--color-text-soft); min-height: 1.2em;"></p>
+            </form>
+            <p class="mt-1 text-xs opacity-60" style="color: var(--color-text-soft);">示例功能：发布内容会显示在左侧列表，并保存在本机浏览器中。</p>
+          </div>
+
+          <div class="card-base p-6 md:p-7" style="background-color: #ffffff;">
+            <div class="flex items-center gap-3 mb-4" style="color: var(--color-mint-main);">
+              <i data-lucide="heart-handshake" class="w-5 h-5" style="stroke-width: 1.5;"></i>
+              <span class="text-sm tracking-wide">邻里提示</span>
+            </div>
+            <p class="text-sm leading-relaxed opacity-75" style="color: var(--color-text-soft);">
+              保持友善、清晰的描述，方便邻里快速响应。互助基于信任，请注意沟通与安全。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <a href="../index.html" class="btn-placeholder text-sm md:text-base">返回首页</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== Footer 页脚 ===================== -->
+  <footer class="bg-white border-t border-[#8bd8d0]">
+    <div class="site-container py-10 md:py-14">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <p class="text-sm md:text-base" style="color: var(--color-text-soft);">© 2026 Hollins. All rights reserved.</p>
+        </div>
+        <div class="text-sm md:text-base" style="color: var(--color-text-soft);">
+          <p class="opacity-80 tracking-wide">Slogan：Near is dear</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 发布互助（示例）本地交互 -->
+  <script>
+    (function () {
+      var STORAGE_KEY = "hollins_help_posts";
+      var form = document.getElementById("help-form");
+      var list = document.getElementById("help-list");
+      var msg = document.getElementById("help-form-msg");
+      if (!form || !list) return;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function createCard(post) {
+        var article = document.createElement("article");
+        article.className = "card-base p-6 md:p-7";
+        article.innerHTML =
+          '<div class="flex items-center justify-between gap-4 flex-wrap">' +
+            '<span class="tag">' + escapeHtml(post.type) + '</span>' +
+            '<span class="text-sm opacity-60" style="color: var(--color-text-soft);">' + escapeHtml(post.timeLabel) + '</span>' +
+          '</div>' +
+          '<h3 class="mt-4 text-lg md:text-xl font-normal" style="color: var(--color-text-soft);">' + escapeHtml(post.title) + '</h3>' +
+          '<p class="mt-2 text-sm leading-relaxed opacity-75" style="color: var(--color-text-soft);">' + escapeHtml(post.content) + '</p>';
+        return article;
+      }
+
+      function loadPosts() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var posts = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(posts)) return;
+          posts.forEach(function (post) {
+            if (post && post.title && post.content) {
+              list.insertBefore(createCard(post), list.firstChild);
+            }
+          });
+        } catch (e) {
+          // 忽略本地读取异常，保持示例内容可见
+        }
+      }
+
+      function savePost(post) {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var posts = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(posts)) posts = [];
+          posts.push(post);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        } catch (e) {
+          // 忽略本地保存异常
+        }
+      }
+
+      loadPosts();
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var type = document.getElementById("help-type").value;
+        var title = document.getElementById("help-title").value.trim();
+        var content = document.getElementById("help-content").value.trim();
+
+        if (!title || !content) {
+          msg.textContent = "请填写需求标题和内容后再发布。";
+          msg.style.color = "#6da7a1";
+          return;
+        }
+
+        var post = { type: type, title: title, content: content, timeLabel: "刚刚发布" };
+        list.insertBefore(createCard(post), list.firstChild);
+        savePost(post);
+        form.reset();
+        msg.textContent = "已发布到互助广场（示例，本机保存）。";
+        msg.style.color = "#6da7a1";
+      });
+    })();
+  </script>
+
+  <!-- 初始化 Lucide 图标 -->
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
