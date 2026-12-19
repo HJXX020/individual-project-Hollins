@@ -199,6 +199,24 @@ THEME_CSS = """
   .h-footer p { margin: 0; }
   .h-hint { font-size: 0.78rem; color: var(--text-soft); opacity: 0.6; margin-top: 1rem; }
 
+  /* ---------- 互助动态条目 ---------- */
+  .post-list { display: flex; flex-direction: column; gap: 0.9rem; }
+  .post-card {
+    background: #fff; border: 1px solid rgba(139, 216, 208, 0.55);
+    border-radius: 1rem; padding: 1rem 1.2rem;
+    box-shadow: 0 6px 20px rgba(109, 167, 161, 0.08);
+  }
+  .post-head { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
+  .post-tag {
+    display: inline-block; font-size: 0.75rem; color: var(--mint-main);
+    border: 1px solid rgba(139, 216, 208, 0.7); border-radius: 9999px;
+    padding: 0.1rem 0.7rem; letter-spacing: 0.05em;
+  }
+  .post-time { font-size: 0.72rem; color: #9aa6a3; letter-spacing: 0.02em; }
+  .post-content { font-size: 0.95rem; color: var(--text-soft); line-height: 1.7; margin: 0; }
+  .post-contact { font-size: 0.78rem; color: var(--mint-main); opacity: 0.85; margin: 0.5rem 0 0; }
+  .post-demo { font-size: 0.9rem; color: var(--text-soft); opacity: 0.75; margin: 0; }
+
   /* ---------- 邻居卡表单 ---------- */
   .stTextInput > div > div > input {
     border-radius: 0.75rem; border: 1px solid rgba(139, 216, 208, 0.8);
